@@ -9,7 +9,7 @@ COPY web ./web
 RUN npm run build --prefix web
 
 FROM golang:1.26-bookworm AS go-builder
-ARG NEKOPASS_VERSION=v0.20.0-docker
+ARG NEKOPASS_VERSION=v0.20.5-docker
 WORKDIR /src
 COPY go.mod go.sum ./
 COPY third_party/quic-go ./third_party/quic-go
