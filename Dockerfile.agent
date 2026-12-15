@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 FROM golang:1.26-bookworm AS builder
-ARG NEKOPASS_VERSION=v0.20.5-docker
+ARG NEKOPASS_VERSION=v0.20.6-docker
 WORKDIR /src
 COPY go.mod go.sum ./
 COPY third_party/quic-go ./third_party/quic-go
@@ -24,4 +24,4 @@ COPY --from=builder /out/nekopass-agent /opt/nekopass-agent
 USER nekopass-agent
 VOLUME ["/var/lib/nekopass-agent"]
 ENTRYPOINT ["/opt/nekopass-agent"]
-CMD ["-state", "/var/lib/nekopass-agent/state.db"]
+CMD ["-runtime-dir", "/var/lib/nekopass-agent"]
